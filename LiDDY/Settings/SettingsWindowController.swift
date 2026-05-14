@@ -7,7 +7,7 @@ final class SettingsWindowController: NSWindowController {
         let window = NSWindow(contentViewController: hosting)
         window.title = "LiDDY Settings"
         window.styleMask = [.titled, .closable, .miniaturizable]
-        window.setContentSize(NSSize(width: 440, height: 480))
+        window.setContentSize(NSSize(width: 460, height: 560))
         window.center()
         window.isReleasedWhenClosed = false
         self.init(window: window)

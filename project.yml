@@ -1,4 +1,8 @@
 name: LiDDY
+packages:
+  KeyboardShortcuts:
+    url: https://github.com/sindresorhus/KeyboardShortcuts
+    from: 2.0.0
 options:
   bundleIdPrefix: com.liddy
   deploymentTarget:
@@ -23,6 +27,7 @@ targets:
     dependencies:
       - target: LiDDYHelper
         embed: false
+      - package: KeyboardShortcuts
     info:
       path: LiDDY/Info.plist
       properties:

@@ -19,7 +19,10 @@ final class SettingsStore: ObservableObject {
     }
 
     @Published var launchAtLogin: Bool {
-        didSet { UserDefaults.standard.set(launchAtLogin, forKey: Keys.launchAtLogin) }
+        didSet {
+            UserDefaults.standard.set(launchAtLogin, forKey: Keys.launchAtLogin)
+            LaunchAtLogin.set(launchAtLogin)
+        }
     }
 
     private init() {
@@ -31,6 +34,6 @@ final class SettingsStore: ObservableObject {
         ])
         self.soundEnabled = defaults.bool(forKey: Keys.soundEnabled)
         self.lowBatteryThreshold = defaults.integer(forKey: Keys.lowBatteryThreshold)
-        self.launchAtLogin = defaults.bool(forKey: Keys.launchAtLogin)
+        self.launchAtLogin = LaunchAtLogin.isEnabled
     }
 }

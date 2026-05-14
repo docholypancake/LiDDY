@@ -1,4 +1,5 @@
 import SwiftUI
+import KeyboardShortcuts
 
 struct SettingsView: View {
     @ObservedObject private var store = SettingsStore.shared
@@ -33,14 +34,10 @@ struct SettingsView: View {
                         .foregroundStyle(.secondary)
                 }
                 if let err = awake.lastError {
-                    Text(err)
-                        .foregroundStyle(.red)
-                        .font(.caption)
+                    Text(err).foregroundStyle(.red).font(.caption)
                 }
                 if let msg = awake.lastAutoDisengage {
-                    Text(msg)
-                        .foregroundStyle(.orange)
-                        .font(.caption)
+                    Text(msg).foregroundStyle(.orange).font(.caption)
                 }
             }
 
@@ -49,20 +46,30 @@ struct SettingsView: View {
                 Toggle("Launch at login", isOn: $store.launchAtLogin)
             }
 
+            Section("Hotkey") {
+                KeyboardShortcuts.Recorder("Toggle awake", name: .toggleAwake)
+            }
+
             Section("Safety") {
                 Stepper(value: $store.lowBatteryThreshold, in: 5...95, step: 5) {
                     Text("Auto-disengage below \(store.lowBatteryThreshold)% battery")
                 }
+                Text("System notifications require Developer ID signed build. In-app messages above are the dev fallback.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
 
-            Section("Hotkey") {
-                Text("Configurable hotkey ships in M4.")
-                    .foregroundStyle(.secondary)
+            Section("Support") {
+                HStack {
+                    Text("Like LiDDY? Help development.")
+                    Spacer()
+                    Link("Donate via Monobank", destination: URL(string: "https://send.monobank.ua/jar/AX6HhKEeUs")!)
+                }
             }
         }
         .formStyle(.grouped)
         .padding()
-        .frame(width: 440, height: 480)
+        .frame(width: 460, height: 560)
     }
 
     private func thermalLabel(_ s: ProcessInfo.ThermalState) -> String {
