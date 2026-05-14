@@ -1,17 +1,27 @@
 #!/usr/bin/env bash
-# Dev-only path for testing helper without Developer ID signing.
-# SMAppService.daemon.register() requires notarized / Developer-ID-signed app
-# in /Applications. For local iteration we install the LaunchDaemon manually.
+# Install LiDDY's closed-lid helper daemon as root.
 #
-# Usage:
-#   scripts/dev-install-helper.sh install
-#   scripts/dev-install-helper.sh uninstall
-#   scripts/dev-install-helper.sh status
+# Works in two contexts:
+#   1. Repo dev build:  scripts/install-helper.sh install
+#      → reads helper from ../build/LiDDY.app
+#   2. Shipped app:     sudo /Applications/LiDDY.app/Contents/Resources/install-helper.sh install
+#      → reads helper from the bundle that contains this script
+#
+# Without notarization, SMAppService.daemon.register() refuses to load the helper,
+# so we install the LaunchDaemon manually under /Library/LaunchDaemons.
 
 set -euo pipefail
 
 LABEL="com.liddy.HelperDaemon"
-APP_BUNDLE_DEFAULT="$(cd "$(dirname "$0")/.." && pwd)/build/LiDDY.app"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+case "$SCRIPT_DIR" in
+  */Contents/Resources)
+    APP_BUNDLE_DEFAULT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+    ;;
+  *)
+    APP_BUNDLE_DEFAULT="$(cd "$SCRIPT_DIR/.." && pwd)/build/LiDDY.app"
+    ;;
+esac
 APP_BUNDLE="${APP_BUNDLE:-$APP_BUNDLE_DEFAULT}"
 
 DAEMON_SRC="${APP_BUNDLE}/Contents/MacOS/${LABEL}"

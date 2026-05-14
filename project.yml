@@ -24,6 +24,10 @@ targets:
     sources:
       - path: LiDDY
       - path: Shared
+      - path: scripts/install-helper.sh
+        buildPhase:
+          copyFiles:
+            destination: resources
     dependencies:
       - target: LiDDYHelper
         embed: false
