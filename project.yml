@@ -1,0 +1,77 @@
+name: LiDDY
+options:
+  bundleIdPrefix: com.liddy
+  deploymentTarget:
+    macOS: "13.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_HARDENED_RUNTIME: YES
+    DEAD_CODE_STRIPPING: YES
+targets:
+  LiDDY:
+    type: application
+    platform: macOS
+    sources:
+      - path: LiDDY
+      - path: Shared
+    dependencies:
+      - target: LiDDYHelper
+        embed: false
+    info:
+      path: LiDDY/Info.plist
+      properties:
+        CFBundleName: LiDDY
+        CFBundleDisplayName: LiDDY
+        CFBundleIdentifier: com.liddy.LiDDY
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundlePackageType: APPL
+        LSUIElement: true
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSHumanReadableCopyright: "Copyright (c) 2026"
+    entitlements:
+      path: LiDDY/LiDDY.entitlements
+      properties:
+        com.apple.security.app-sandbox: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.liddy.LiDDY
+        PRODUCT_NAME: LiDDY
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_PREVIEWS: YES
+        COMBINE_HIDPI_IMAGES: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    postCompileScripts:
+      - name: Embed helper daemon + plist
+        script: |
+          set -e
+          APP_BUNDLE="${TARGET_BUILD_DIR}/${PRODUCT_NAME}.app"
+          mkdir -p "${APP_BUNDLE}/Contents/MacOS"
+          mkdir -p "${APP_BUNDLE}/Contents/Library/LaunchDaemons"
+          cp -f "${BUILT_PRODUCTS_DIR}/com.liddy.HelperDaemon" "${APP_BUNDLE}/Contents/MacOS/com.liddy.HelperDaemon"
+          cp -f "${SRCROOT}/LiDDYHelper/com.liddy.HelperDaemon.plist" "${APP_BUNDLE}/Contents/Library/LaunchDaemons/com.liddy.HelperDaemon.plist"
+        inputFiles:
+          - $(BUILT_PRODUCTS_DIR)/com.liddy.HelperDaemon
+          - $(SRCROOT)/LiDDYHelper/com.liddy.HelperDaemon.plist
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(PRODUCT_NAME).app/Contents/MacOS/com.liddy.HelperDaemon
+          - $(TARGET_BUILD_DIR)/$(PRODUCT_NAME).app/Contents/Library/LaunchDaemons/com.liddy.HelperDaemon.plist
+  LiDDYHelper:
+    type: tool
+    platform: macOS
+    sources:
+      - path: LiDDYHelper
+        excludes:
+          - "*.plist"
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.liddy.HelperDaemon
+        PRODUCT_NAME: com.liddy.HelperDaemon
+        SKIP_INSTALL: NO
