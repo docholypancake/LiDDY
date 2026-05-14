@@ -8,6 +8,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
 
+        Notifier.shared.requestAuthorization()
+
         statusBar = StatusBarController(
             awakeController: awakeController,
             onOpenSettings: { [weak self] in self?.openSettings() },
@@ -21,7 +23,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func openSettings() {
         if settingsWindow == nil {
-            settingsWindow = SettingsWindowController()
+            settingsWindow = SettingsWindowController(awake: awakeController)
         }
         settingsWindow?.show()
     }
