@@ -99,7 +99,7 @@ Until the Cask tap is published, you can install LiDDY directly from the release
 
 ```sh
 # Download and unzip
-curl -L -o LiDDY.zip "https://github.com/<your-user>/LiDDY/releases/download/v0.1.0/LiDDY-v0.1.0.zip"
+curl -L -o LiDDY.zip "https://github.com/docholypancake/LiDDY/releases/download/v0.1.0/LiDDY-v0.1.0.zip"
 unzip LiDDY.zip
 mv LiDDY.app /Applications/
 
