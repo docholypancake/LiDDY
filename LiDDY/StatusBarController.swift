@@ -55,7 +55,7 @@ final class StatusBarController {
     }
 
     private func icon(forEngaged engaged: Bool) -> NSImage? {
-        let name = engaged ? "cup.and.saucer.fill" : "cup.and.saucer"
+        let name = engaged ? "jar.fill" : "jar"
         return NSImage(systemSymbolName: name, accessibilityDescription: engaged ? "Awake" : "Idle")
     }
 

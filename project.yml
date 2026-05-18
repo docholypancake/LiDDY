@@ -6,7 +6,7 @@ packages:
 options:
   bundleIdPrefix: com.liddy
   deploymentTarget:
-    macOS: "13.0"
+    macOS: "14.0"
   developmentLanguage: en
   createIntermediateGroups: true
 settings:
